@@ -12,15 +12,38 @@ export interface CartItem {
   quantity: number;
 }
 
+export interface SplitPayment {
+  method: PaymentMethod;
+  amount: number;
+}
+
+export interface Customer {
+  id: string;
+  name: string;
+  phone: string;
+  email: string;
+  address: string;
+  notes: string;
+  createdAt: Date;
+  totalSpent: number;
+  orderCount: number;
+}
+
 export interface Order {
   id: string;
   items: CartItem[];
   subtotal: number;
   discount: number;
   total: number;
-  paymentMethod: 'especes' | 'carte';
+  // Legacy single payment (kept for backwards compat)
+  paymentMethod?: 'especes' | 'carte';
   amountPaid: number;
   change: number;
+  // New split payments
+  splitPayments?: SplitPayment[];
+  // Customer
+  customerId?: string;
+  customerName?: string;
   createdAt: Date;
 }
 
